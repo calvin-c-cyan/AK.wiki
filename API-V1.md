@@ -37,6 +37,7 @@
 | \*sign               | 加密标识，md5(app\_id + api\_key)                                                   |
 | category             | 分类      1: 游戏    2: 应用       默认不根据分类过滤                                 |
 | \*ad\_num            | 请求广告个数     min=1，max=20                                                     |
+| pkg                  | 包名，如此参数有值，则返回该包名和国家地区对应的campaign                              |
 | exclude\_ids         | 需要排除的campaign\_ids，json\_encode编码的campaign\_id list，例：\[1, 2, 3, 4, 5\] |
 | offset               | 数据位移，从第offset条数据开始获取                                                  |
 | ad\_type             | 广告类型                                                                            |
