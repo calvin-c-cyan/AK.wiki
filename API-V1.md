@@ -131,6 +131,7 @@
 |                      |
 | **业务参数**         | **描述**                                                                            |
 | data                 | 上报的数据，为**base64后**的json串，json数据格式见下表                                 |
+| sign                 | 加密标识，md5(package\_name+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')              |                        
    
 ### json数据中一个row的数据如下：
    
