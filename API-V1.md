@@ -30,11 +30,12 @@
 | \*d1                 | imei                                                                                |
 | \*d2                 | mac                                                                                 |
 | \*d3                 | android\_id                                                                         |
+| \timestamp           | 时间戳（long）                                                                         |
 |                      |
 | **业务参数**         | **描述**                                                                            |
 | app\_id              | 应用id                                                                              |
 | \*unit\_id           | 广告单元id，服务会根据unit\_id获取到后台配置的ad\_source等信息推送广告              |
-| \*sign               | 加密标识，md5(app\_id + api\_key)                                                   |
+| \*sign               | 加密标识，加密标识，md5(package\_name+'-'+timestamp+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')                                                   |
 | category             | 分类      1: 游戏    2: 应用       默认不根据分类过滤                                 |
 | \*ad\_num            | 请求广告个数     min=1，max=20                                                     |
 | pkg                  | 包名，如此参数有值，则返回该包名和国家地区对应的campaign                              |
@@ -131,7 +132,7 @@
 |                      |
 | **业务参数**         | **描述**                                                                            |
 | data                 | 上报的数据，为**base64后**的json串，json数据格式见下表                                 |
-| sign                 | 加密标识，md5(package\_name+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')              |                        
+| sign                 | 加密标识，md5(package\_name+'-'+timestamp+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')              |                        
    
 ### json数据中一个row的数据如下：
    
