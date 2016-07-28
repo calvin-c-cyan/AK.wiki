@@ -34,7 +34,6 @@
 |                      |
 | **业务参数**          | **描述**                                                                            |
 | app\_id              | 应用id                                                                              |
-| \*unit\_id           | 广告单元id，服务会根据unit\_id获取到后台配置的ad\_source等信息推送广告              |
 | \*sign               | 加密标识，加密标识，md5(package\_name+'-'+timestamp+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')                                                   |
 | category             | 分类      1: 游戏    2: 应用       默认不根据分类过滤                                 |
 | \*ad\_num            | 请求广告个数     min=1，max=20                                                     |
