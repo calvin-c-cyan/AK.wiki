@@ -33,14 +33,11 @@
 | \*timestamp          | 时间戳（long）                                                                         |
 |                      |
 | **业务参数**          | **描述**                                                                            |
-| app\_id              | 应用id                                                                              |
-| \*sign               | 加密标识，加密标识，md5(package\_name+'-'+timestamp+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')                                                   |
+| app\_id              | 应用id 格式为pubID-appID                                                            |
+| \*sign               | 加密标识，加密标识，签名方式请联系我们获取                                             ｜              
 | category             | 分类      1: 游戏    2: 应用       默认不根据分类过滤                                 |
-| \*ad\_num            | 请求广告个数     min=1，max=60                                                     |
-| pkg                  | 包名，如此参数有值，则返回该包名和国家地区对应的campaign                              |
-| exclude\_ids         | 需要排除的campaign\_ids，json\_encode编码的campaign\_id list，例：\[1, 2, 3, 4, 5\] |
+| \*ad\_num            | 请求广告个数     min=1，max=100                                                     |
 | offset               | 数据位移，从第offset条数据开始获取                                                  |
-| ad\_type             | 广告类型                                                                            |
 
 ### 说明：
 参数分两部分，设备参数和业务参数    
@@ -119,62 +116,5 @@
 }
 ```
    
-   
-   
-   
-# 2. 数据收集接口
 
-### 参数：
-| **设备参数**         | **描述**                                                                            |
-|----------------------|-------------------------------------------------------------------------------------|
-| 同上           | 客户端ip，如果是服务器请求必传，客户端请求勿传                                      |
-|                      |
-| **业务参数**         | **描述**                                                                            |
-| data                 | 上报的数据，为**base64后**的json串，json数据格式见下表                                 |
-| sign                 | 加密标识，md5(package\_name+'-'+timestamp+'-'+'cosiehl6789a**(%$)-12poiuhj,vktoihopbaposiuqh')              |                        
-   
-### json数据中一个row的数据如下：
-   
-| **字段**      | **描述**                                  |
-|---------------|-------------------------------------------|
-| clickUrl      | 点击url                                   |
-| packageName   | 包名                                      |
-| dataUrl       | apk包的下载地址                           |
-
-### 数据示例：
-
-```
-[
-    {
-        "click_url": "http://127.0.0.1/adn_net/click?token=54f6a22273a9f6580a000981&sign=aAavDASV4a06225f&timestamp=1425449503&cid=2138&aid=1",
-        "package_name": "com.apusapps.launcher",
-        "dataUrl": "http: //d11kdtiohse1a9.cloudfront.net/common/2015/01/23/142199355187006.apk"
-    },
-    {
-        "click_url": "http://127.0.0.1/adn_net/click?token=54f6a22273a9f6580a000981&sign=aAavDASV4a06225f&timestamp=1425449503&cid=2138&aid=1",
-        "package_name": "com.apusapps.launcher",
-        "dataUrl": "http: //d11kdtiohse1a9.cloudfront.net/common/2015/01/23/142199355187006.apk"
-    },
-    {
-        "click_url": "http://127.0.0.1/adn_net/click?token=54f6a22273a9f6580a000981&sign=aAavDASV4a06225f&timestamp=1425449503&cid=2138&aid=1",
-        "package_name": "com.apusapps.launcher",
-        "dataUrl": "http: //d11kdtiohse1a9.cloudfront.net/common/2015/01/23/142199355187006.apk"
-    }
-]
-```
-
-   
-### 返回：
-
-请求返回包含状态码，信息msg
-
-| **字段** | **描述**                 |
-|--------|----------------------------|
-| status | 返回码                     |
-| msg    | 信息                       |
-
-
-
-    
-    
     
