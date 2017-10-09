@@ -1,312 +1,379 @@
-#ArrkiiADDemo浣跨敤鏂囨。
---------------------------
-## 1.澶嶅埗jar鍖呰嚦椤圭洰鐨刲ibs
+# ArrkiiADDemo使用文档
 
-	*	Arrkii_native_SDK_v1.8.1.jar
-	
-## 2.鍦╩anifest鍐呭姞涓婂涓嬫潈闄愬強瀹氫箟:
+------
 
-	<!-- Arrkii蹇呴渶鏉冮檺 -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+## 1.复制jar包至项目的libs
 
- 	<!-- 浣跨敤Appwall/Interstitial闇€瑕佸鍔犱互涓嬫潈闄� -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+```
+*   Arrkii_native_SDK_v1.8.1.jar
 
-  	<!-- NGP鍔熻兘鍙€夋潈闄� 鎻愰珮鍙樼幇鑳藉姏 -->
-   	<uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+```
 
-	<!-- Arrkii缁勪欢 -->
-    <receiver
-        android:name="com.arrkii.nativesdk.core.Receiver"
-        android:enabled="true"
-        android:exported="true">
-        <intent-filter>
-            <action android:name="android.intent.action.PACKAGE_ADDED"/>
-            <action android:name="android.intent.action.PACKAGE_REMOVED" />
-            <data android:scheme="package"/>
-        </intent-filter>
-    </receiver>
+## 2.在manifest内加上如下权限及定义:
 
-   	<!-- 鎻掑睆鍙€夌粍浠�(浣跨敤SDK鐨凙ctivity) -->
-    <activity android:name="com.arrkii.nativesdk.adpack.interstitial.InterstitialActivity"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar"
-        >
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-        </intent-filter>
-    </activity>
-## 3.鍒濆鍖栧箍鍛�
+```
+<!-- Arrkii必需权限 -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
-	*	锛�1锛塖DK.init(this, "5745", "232", null);
-		 //姝ら」涓哄彲閫夐」,濡傛灉闇€瑕佽浼犲叆GAID锛�
-	*	锛�2锛塖DK.getInstance(this).setGAID("1234567890123");
-	
-## 4.骞垮憡绫诲瀷
- * IconAD
- * interstitialAD
- * AppwallAD
- * NativeAD
- * NGP(鍔熻兘锛屽苟闈炲箍鍛�)
- 
-## 5.寮€濮嬮泦鎴愪笉鍚岀被鍨嬬殑骞垮憡
-### IconAD闆嗘垚
- - IconAD鏄竴绉嶄互鍥炬爣鏄剧ず鍦ㄥ睆骞曚笂鐨勫箍鍛婂舰寮忥紝瀹冪伒娲绘柟渚匡紝寮€鍙戣€呭彲浠ヨ瀹冩樉绀哄湪灞忓箷涓婄殑浠讳綍浣嶇疆锛岀劧鍚庣敤鎴风偣鍑籌con鍙互璺冲埌Google Play Store瀹夎椤甸潰杩涜涓嬭浇瀹夎搴旂敤銆�
-  
-(1)	鍒濆鍖栧箍鍛奡DK(鏈€濂藉湪搴旂敤鍚姩鏃跺垵濮嬪寲)
+<!-- 使用Appwall/Interstitial需要增加以下权限 -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
- 	*	瑙佷笂鏂� 3.鍒濆鍖栧箍鍛�
- 
-(2)	棰勫姞杞藉箍鍛�(鍔犺浇瀹屽悗鐐瑰嚮骞垮憡鍙互鐩存帴璺矴P锛屾棤闇€绛夊緟)
+<!-- NGP功能可选权限 提高变现能力 -->
+<uses-permission android:name="android.permission.INSTALL_PACKAGES" />
 
-	*	ShuffleIcon.getInstance(this).preload("5745", "232", null, new ShuffleIconListener() {
-			//鍔犺浇鎴愬姛鏄皟鐢ㄦ鏂规硶
-            @Override
-            public void onAdReady() {
-             	//鍒ゆ柇鏄惁鍔犺浇鎴愬姛
-				if (ShuffleIcon.getInstance(IconActivity.this).isReady()) {
-					//鑾峰緱IconAD鍥炬爣閾炬帴
-					iconURL = ShuffleIcon.getInstance(IconActivity.this).getIconURL();
-				}
+<!-- Arrkii组件 -->
+<receiver
+    android:name="com.arrkii.nativesdk.core.Receiver"
+    android:enabled="true"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.PACKAGE_ADDED"/>
+        <action android:name="android.intent.action.PACKAGE_REMOVED" />
+        <data android:scheme="package"/>
+    </intent-filter>
+</receiver>
+
+<!-- 插屏可选组件(使用SDK的Activity) -->
+<activity android:name="com.arrkii.nativesdk.adpack.interstitial.InterstitialActivity"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar"
+    >
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+    </intent-filter>
+</activity>
+
+```
+
+## 3.初始化广告
+
+```
+*   （1）SDK.init(this, "5745", "232", null);
+     //此项为可选项,如果需要请传入GAID；
+*   （2）SDK.getInstance(this).setGAID("1234567890123");
+
+```
+
+## 4.广告类型
+
+- IconAD
+- interstitialAD
+- AppwallAD
+- NativeAD
+- NGP(功能，并非广告)
+
+## 5.开始集成不同类型的广告
+
+### IconAD集成
+
+- IconAD是一种以图标显示在屏幕上的广告形式，它灵活方便，开发者可以让它显示在屏幕上的任何位置，然后用户点击Icon可以跳到Google Play Store安装页面进行下载安装应用。
+
+(1) 初始化广告SDK(最好在应用启动时初始化)
+
+```
+*   见上文 3.初始化广告
+
+```
+
+(2) 预加载广告(加载完后点击广告可以直接跳GP，无需等待)
+
+```
+*   ShuffleIcon.getInstance(this).preload("5745", "232", null, new ShuffleIconListener() {
+        //加载成功是调用此方法
+        @Override
+        public void onAdReady() {
+            //判断是否加载成功
+            if (ShuffleIcon.getInstance(IconActivity.this).isReady()) {
+                //获得IconAD图标链接
+                iconURL = ShuffleIcon.getInstance(IconActivity.this).getIconURL();
             }
+        }
 
-            @Override
-            public void onClick() {
-				
-            }
-			//鍔犺浇澶辫触鏄皟鐢ㄦ鏂规硶
-            @Override
-            public void onFail(String s) {
-              	
-            }
-        });
-	娉ㄦ剰锛氫笂闈㈢敤鍒扮殑iconURL锛岃鍦ㄤ唬鐮佷腑澹版槑锛宨conURL鏄疭tring绫诲瀷銆備唬鐮佸涓嬶細
-	*	String iconURL;
-(3)	鍏堜粠iconURL鑾峰彇鍥炬爣锛岀劧鍚庡湪椤甸潰鏄剧ず鍥炬爣(杩欓噷灏辨槸閫氳繃iconURL鑾峰緱鍥炬爣,鍙殢鎰忎娇鐢ㄤ换浣曞浘鐗囧姞杞藉伐鍏�,姝ゅ鎴戜娇鐢▁Utils宸ュ叿绫婚噷鐨凚itmapUtils绫�)
+        @Override
+        public void onClick() {
 
-	*	BitmapUtils mBitmap = new BitmapUtils(IconActivity.this);
-                iv_icon.setVisibility(View.VISIBLE);
-                mBitmap.display(iv_icon, iconURL);
-(4)	鐐瑰嚮鍥炬爣,璺矴P瀹夎椤甸潰
+        }
+        //加载失败是调用此方法
+        @Override
+        public void onFail(String s) {
 
-	*	iv_icon.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        ShuffleIcon.getInstance(IconActivity.this).click();
-                    }
-                });
+        }
+    });
+注意：上面用到的iconURL，请在代码中声明，iconURL是String类型。代码如下：
+*   String iconURL;
 
-### InterstitialAD闆嗘垚
- - 鎻掑睆骞垮憡鏄鐩栧叾涓绘満搴旂敤绋嬪簭鐣岄潰鐨勫叏灞忓箍鍛娿€傞€氬父鏄剧ず鍦ㄥ簲鐢ㄧ▼搴忔祦绋嬩腑鐨勮嚜鐒惰浆鎹㈢偣涓婏紝渚嬪鍦ㄦ父鎴忚繃鍏虫垨鑰呭け璐ョ殑鏃跺€欐樉绀恒€傚綋搴旂敤绋嬪簭鏄剧ず鎻掑睆骞垮憡鏃讹紝鐢ㄦ埛鍙互閫夋嫨鐐瑰嚮骞垮憡璺宠浆鐩殑鍦版垨鍏抽棴瀹冨苟杩斿洖搴旂敤绋嬪簭銆�
- 
-(1)	鍒濆鍖栧箍鍛奡DK(鏈€濂藉湪搴旂敤鍚姩鏃跺垵濮嬪寲)
+```
 
-	*	瑙佷笂鏂� 3.鍒濆鍖栧箍鍛�
- 
-(2)	棰勫姞杞藉箍鍛�(鍔犺浇瀹屽悗鐐瑰嚮鍙互鐩存帴璺矴P锛屾棤闇€绛夊緟)
+(3) 先从iconURL获取图标，然后在页面显示图标(这里就是通过iconURL获得图标,可随意使用任何图片加载工具,此处我使用xUtils工具类里的BitmapUtils类)
 
-	*	Interstitial.getInstance(this).preload("5745", "232", null, new InterstitialListener() {
-			//鍔犺浇鎴愬姛璋冪敤姝ゆ柟娉�	
-            @Override
-            public void onFinish() {
-       			
-            }
-			//鍔犺浇澶辫触璋冪敤姝ゆ柟娉�
-            @Override
-            public void onFailed(String msg) {
+```
+*   BitmapUtils mBitmap = new BitmapUtils(IconActivity.this);
+            iv_icon.setVisibility(View.VISIBLE);
+            mBitmap.display(iv_icon, iconURL);
 
-            }
-        });
-(3)灞曠ず骞垮憡鐨勪袱绉嶆柟寮�
-	
-	鏂瑰紡涓€:閫氳繃Activity鐨勬柟寮忓睍绀哄箍鍛�,鍦ㄨ烦鍑哄箍鍛婇〉闈㈢偣鍑籌nstall璺冲埌GP鎴栬€匴EB瀹夎椤甸潰
+```
 
-	*	if (Interstitial.getInstance(InterstitialActivity.this).isReady()) {
-                    Interstitial.getInstance(InterstitialActivity.this).showActivity();
-                }
+(4) 点击图标,跳GP安装页面
 
-	鏂瑰紡浜岋細閫氳繃杩斿洖View鐨勬柟寮忓睍绀哄箍鍛�,鍦ㄨ烦鍑哄箍鍛婇〉闈㈢偣鍑籌nstall璺冲埌GP鎴栬€匴EB瀹夎椤甸潰
-
-	*	if (Interstitial.getInstance(this).isReady()) {
-
-                    //鑾峰緱appwall鐨� view
-                    interstitialView = Interstitial.getInstance(this).show();
-
-                    //娉ㄥ唽鍏抽棴鎸夐挳浜嬩欢鐨勭洃鍚�
-                    Interstitial.getInstance(this).setInterstitialViewListener(new InterstitialViewListener() {
-                        @Override
-                        public void onCloseBtnClick() {
-                            //鐢ㄦ埛鎸�"x"鏃�, 鍥炶皟鍒版,鍙互绉婚櫎view
-                            closeInterstitial();
-                        }
-
-                        @Override
-                        public void onActionBtnClick() {
-                            //鐢ㄦ埛鎸�"Install"鏃�, 鍥炶皟鍒版,鍙互鎸夐渶鎿嶄綔,渚嬪绉婚櫎view, 杩欓噷sample涓嶇Щ闄iew,淇濈暀鏄剧ず
-                            closeInterstitial();
-                        }
-                    });
-                    container.setVisibility(View.VISIBLE);
-                    //鎶妚iew鏄剧ず鍑烘潵
-                    container.addView(interstitialView);
-                }
-
-	*	 private void closeInterstitial() {
-        //Interstitiall鐨勫叧闂寜閽鐐瑰嚮,杩欓噷鍙互绉婚櫎Interstitiall
-        container.removeView(interstitialView);
-    }
-
-	娉ㄦ剰锛氳鍦ㄤ唬鐮佷腑澹版槑container鍜宨nterstitialView瀵硅薄锛屼唬鐮佸涓嬶細
-	*	private View interstitialView;
-		private RelativeLayout container;
-		container = (RelativeLayout) findViewById(R.id.container);
-### AppwallAD闆嗘垚
- - AppwallAD鏄竴绉嶆帹鑽愬瀷骞垮憡锛屽姞杞戒竴鎵瑰綋涓嬫瘮杈冩祦琛岀殑搴旂敤锛屼緵鐢ㄦ埛閫夋嫨鍠滄鐨勬潵涓嬭浇瀹夎銆�
- 
-(1)	鍒濆鍖栧箍鍛奡DK(鏈€濂藉湪搴旂敤鍚姩鏃跺垵濮嬪寲)
- 
-	*	瑙佷笂鏂� 3.鍒濆鍖栧箍鍛�	
- 
-(2)	棰勫姞杞藉箍鍛�(鍔犺浇瀹屽悗鐐瑰嚮鍙互鐩存帴璺矴P锛屾棤闇€绛夊緟)
-
-	*	Appwall.getInstance(this).preload("5745", "232", null, new AppwallListener() {
- 			//鍔犺浇鎴愬姛璧版鏂规硶
-            @Override
-            public void onFinish(int i) {
-             
-            }
-			//鍔犺浇澶辫触璧版鏂规硶
-            @Override
-            public void onFailed(String msg) {
-               
-            }
-        });
-(3)	閫氳繃View鐨勫舰寮忚繑鍥炲箍鍛�
-
-	*	if(Appwall.getInstance(this).isReady()){
-            //鑾峰緱appwall鐨� view
-            appwallView = Appwall.getInstance(this).show();
-            //娉ㄥ唽鍏抽棴鎸夐挳浜嬩欢鐨勭洃鍚�
-            Appwall.getInstance(this).setAppwallViewListener(new AppwallViewListener() {
+```
+*   iv_icon.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onCloseBtnClick() {
-                    //鐢ㄦ埛鎸�"x"鏃�, 鍥炶皟鍒版,鍙互绉婚櫎view
-                    closeAppwall();
+                public void onClick(View v) {
+                    ShuffleIcon.getInstance(IconActivity.this).click();
                 }
             });
-            //鎶妚iew鏄剧ず鍑烘潵
-            container.setVisibility(View.VISIBLE);
-            container.addView(appwallView);
+
+```
+
+### InterstitialAD集成
+
+- 插屏广告是覆盖其主机应用程序界面的全屏广告。通常显示在应用程序流程中的自然转换点上，例如在游戏过关或者失败的时候显示。当应用程序显示插屏广告时，用户可以选择点击广告跳转目的地或关闭它并返回应用程序。
+
+(1) 初始化广告SDK(最好在应用启动时初始化)
+
+```
+*   见上文 3.初始化广告
+
+```
+
+(2) 预加载广告(加载完后点击可以直接跳GP，无需等待)
+
+```
+*   Interstitial.getInstance(this).preload("5745", "232", null, new InterstitialListener() {
+        //加载成功调用此方法 
+        @Override
+        public void onFinish() {
+
         }
-    	
-	*	 private void closeAppwall(){
-        //appwall鐨勫叧闂寜閽鐐瑰嚮,杩欓噷鍙互绉婚櫎appwall
+        //加载失败调用此方法
+        @Override
+        public void onFailed(String msg) {
+
+        }
+    });
+
+```
+
+(3)展示广告的两种方式
+
+```
+方式一:通过Activity的方式展示广告,在跳出广告页面点击Install跳到GP或者WEB安装页面
+
+*   if (Interstitial.getInstance(InterstitialActivity.this).isReady()) {
+                Interstitial.getInstance(InterstitialActivity.this).showActivity();
+            }
+
+方式二：通过返回View的方式展示广告,在跳出广告页面点击Install跳到GP或者WEB安装页面
+
+*   if (Interstitial.getInstance(this).isReady()) {
+
+                //获得appwall的 view
+                interstitialView = Interstitial.getInstance(this).show();
+
+                //注册关闭按钮事件的监听
+                Interstitial.getInstance(this).setInterstitialViewListener(new InterstitialViewListener() {
+                    @Override
+                    public void onCloseBtnClick() {
+                        //用户按"x"时, 回调到此,可以移除view
+                        closeInterstitial();
+                    }
+
+                    @Override
+                    public void onActionBtnClick() {
+                        //用户按"Install"时, 回调到此,可以按需操作,例如移除view, 这里sample不移除view,保留显示
+                        closeInterstitial();
+                    }
+                });
+                container.setVisibility(View.VISIBLE);
+                //把view显示出来
+                container.addView(interstitialView);
+            }
+
+*    private void closeInterstitial() {
+    //Interstitiall的关闭按钮被点击,这里可以移除Interstitiall
+    container.removeView(interstitialView);
+}
+
+注意：请在代码中声明container和interstitialView对象，代码如下：
+*   private View interstitialView;
+    private RelativeLayout container;
+    container = (RelativeLayout) findViewById(R.id.container);
+
+```
+
+### AppwallAD集成
+
+- AppwallAD是一种推荐型广告，加载一批当下比较流行的应用，供用户选择喜欢的来下载安装。
+
+(1) 初始化广告SDK(最好在应用启动时初始化)
+
+```
+*   见上文 3.初始化广告
+
+```
+
+(2) 预加载广告(加载完后点击可以直接跳GP，无需等待)
+
+```
+*   Appwall.getInstance(this).preload("5745", "232", null, new AppwallListener() {
+        //加载成功走此方法
+        @Override
+        public void onFinish(int i) {
+
+        }
+        //加载失败走此方法
+        @Override
+        public void onFailed(String msg) {
+
+        }
+    });
+
+```
+
+(3) 通过View的形式返回广告
+
+```
+*   if(Appwall.getInstance(this).isReady()){
+        //获得appwall的 view
+        appwallView = Appwall.getInstance(this).show();
+        //注册关闭按钮事件的监听
+        Appwall.getInstance(this).setAppwallViewListener(new AppwallViewListener() {
+            @Override
+            public void onCloseBtnClick() {
+                //用户按"x"时, 回调到此,可以移除view
+                closeAppwall();
+            }
+        });
+        //把view显示出来
         container.setVisibility(View.VISIBLE);
-        container.removeView(appwallView);
+        container.addView(appwallView);
     }
 
-	娉ㄦ剰锛氳鍦ㄤ唬鐮佷腑澹版槑container鍜宎ppwallView瀵硅薄锛屼唬鐮佸涓嬶細
-	*	private View appwallView;
-		private RelativeLayout container;
-		container = (RelativeLayout) findViewById(R.id.container);
+*    private void closeAppwall(){
+    //appwall的关闭按钮被点击,这里可以移除appwall
+    container.setVisibility(View.VISIBLE);
+    container.removeView(appwallView);
+}
 
-### NativeAD闆嗘垚
+注意：请在代码中声明container和appwallView对象，代码如下：
+*   private View appwallView;
+    private RelativeLayout container;
+    container = (RelativeLayout) findViewById(R.id.container);
 
- - NativeAD鏄竴绉嶅熀浜庣粍浠剁殑骞垮憡鏍煎紡锛屽畠鍙互璁╁紑鍙戣€呰嚜鐢卞湴鍦ㄥ叾搴旂敤绋嬪簭涓畾鍒堕渶瑕佸睍绀虹殑骞垮憡鍐呭锛屽彲鑷敱缁勫悎骞垮憡鐨勫舰寮忥紝鑷敱鍙戞尌绌洪棿姣旇緝澶с€�
- 
-(1)	鍒濆鍖栧箍鍛奡DK(鏈€濂藉湪搴旂敤寮€鍚椂灏卞垵濮嬪寲)
+```
 
-	*	瑙佷笂鏂� 3.鍒濆鍖栧箍鍛�
- 
-(2)	鍔犺浇骞垮憡鍒嗕负涓ょ褰㈠紡
+### NativeAD集成
 
-	鏂瑰紡涓€锛氶鍔犺浇骞垮憡(鍔犺浇瀹屽悗鐐瑰嚮鍙互鐩存帴璺矴P锛屾棤闇€绛夊緟)
+- NativeAD是一种基于组件的广告格式，它可以让开发者自由地在其应用程序中定制需要展示的广告内容，可自由组合广告的形式，自由发挥空间比较大。
 
-	*	SDK.getInstance(this).preLoadAd("9780", "389", null, new AdListener() {
-			
-            @Override
-            public void onLoadFinish(List<Campaign> list) {
-	
-            }
-			//棰勫姞杞芥垚鍔熻蛋姝ゆ柟娉�
-            @Override
-            public void onPreLoadFinish(Campaign campaign) {
-				//淇濆瓨棰勫姞杞界殑Campaign瀵硅薄
-				camppre = campaign;
-            }
-			//棰勫姞杞藉け璐ヨ蛋姝ゆ柟娉�
-            @Override
-            public void onLoadFailed(String s) {
-                
-            }
-        });
-	娉ㄦ剰锛氳鍦ㄤ唬鐮佷腑澹版槑camppre瀵硅薄锛屼唬鐮佸涓嬶細
-	*	private Campaign camppre;
+(1) 初始化广告SDK(最好在应用开启时就初始化)
 
-	鏂瑰紡浜岋細鍔犺浇骞垮憡(闈為鍔犺浇锛屽姞杞藉畬鍚庣偣鍑婚渶瑕佺瓑5绉掑乏鍙筹紝鐒跺悗鍐嶈烦GP鎴朩EB瀹夎椤甸潰)
-	
-	*	SDK.getInstance(this).loadAd("5745", "232", null, 10, 0, new AdListener() {
-			//鍔犺浇鎴愬姛璧版鏂规硶
-            @Override
-            public void onLoadFinish(List<Campaign> list) {
-                //閫氳繃List<Campaign>闆嗗悎淇濆瓨Campaign瀵硅薄
-                if (list != null) {
-                    for (Campaign camp : list) {
-                        campList.add(camp);
-                    }
+```
+*   见上文 3.初始化广告
+
+```
+
+(2) 加载广告分为两种形式
+
+```
+方式一：预加载广告(加载完后点击可以直接跳GP，无需等待)
+
+*   SDK.getInstance(this).preLoadAd("9780", "389", null, new AdListener() {
+
+        @Override
+        public void onLoadFinish(List<Campaign> list) {
+
+        }
+        //预加载成功走此方法
+        @Override
+        public void onPreLoadFinish(Campaign campaign) {
+            //保存预加载的Campaign对象
+            camppre = campaign;
+        }
+        //预加载失败走此方法
+        @Override
+        public void onLoadFailed(String s) {
+
+        }
+    });
+注意：请在代码中声明camppre对象，代码如下：
+*   private Campaign camppre;
+
+方式二：加载广告(非预加载，加载完后点击需要等5秒左右，然后再跳GP或WEB安装页面)
+
+*   SDK.getInstance(this).loadAd("5745", "232", null, 10, 0, new AdListener() {
+        //加载成功走此方法
+        @Override
+        public void onLoadFinish(List<Campaign> list) {
+            //通过List<Campaign>集合保存Campaign对象
+            if (list != null) {
+                for (Campaign camp : list) {
+                    campList.add(camp);
                 }
             }
+        }
 
-            @Override
-            public void onPreLoadFinish(Campaign campaign) {
+        @Override
+        public void onPreLoadFinish(Campaign campaign) {
 
+        }
+        //加载失败走此方法
+        @Override
+        public void onLoadFailed(String s) {
+
+        }
+    });
+注意：请在代码中定义campList和声明campload对象，代码如下：
+*   private List<Campaign> campList = new ArrayList<Campaign>();
+*   private Campaign campload;
+
+```
+
+(3) 点击广告图标跳转到GP安装页面
+
+```
+*   SDK.getInstance(this).clickAd(camp, true, new ClickListener() {
+        //点击跳转成功走此方法
+        @Override
+        public void onAdClicked(Campaign campaign, String link, int type) {
+            //如果上面gotoMarket参数为 true ,则不用处理click结果, 以下代码请忽略
+            //如上面gotoMarket参数为 false, 这里获得跳转结果, 由开发者决定下一步操作, 分为3种情况:
+            // type = SDK.CLICKED_TYPE_GOOGLE_PLAY    这是GppglePlay链接,SDK会调用GooglePlay
+            // type = SDK.CLICKED_TYPE_BROWSER        这是web链接,SDK会直接浏览器打开link
+            // type = SDK.CLICKED_TYPE_DOWNLOAD       这是指向文件的下载链接,SDK不会做任何处理,由开发者考虑是否下载
+            if (type == SDK.CLICKED_TYPE_GOOGLE_PLAY) {
+            } else if (type == SDK.CLICKED_TYPE_BROWSER) {
+            } else if (type == SDK.CLICKED_TYPE_DOWNLOAD) {
             }
-			//鍔犺浇澶辫触璧版鏂规硶
-            @Override
-            public void onLoadFailed(String s) {
+        }
+        //点击失败走此方法
+        @Override
+        public void onAdClickFailed(Campaign campaign, String s) {
 
-            }
-        });
-	娉ㄦ剰锛氳鍦ㄤ唬鐮佷腑瀹氫箟campList鍜屽０鏄巆ampload瀵硅薄锛屼唬鐮佸涓嬶細
-	*	private List<Campaign> campList = new ArrayList<Campaign>();
-	*	private Campaign campload;
-		
-(3)	鐐瑰嚮骞垮憡鍥炬爣璺宠浆鍒癎P瀹夎椤甸潰
+        }
+    });
 
-	*	SDK.getInstance(this).clickAd(camp, true, new ClickListener() {
-			//鐐瑰嚮璺宠浆鎴愬姛璧版鏂规硶
-            @Override
-            public void onAdClicked(Campaign campaign, String link, int type) {
-                //濡傛灉涓婇潰gotoMarket鍙傛暟涓� true ,鍒欎笉鐢ㄥ鐞哻lick缁撴灉, 浠ヤ笅浠ｇ爜璇峰拷鐣�
-                //濡備笂闈otoMarket鍙傛暟涓� false, 杩欓噷鑾峰緱璺宠浆缁撴灉, 鐢卞紑鍙戣€呭喅瀹氫笅涓€姝ユ搷浣�, 鍒嗕负3绉嶆儏鍐�:
-                // type = SDK.CLICKED_TYPE_GOOGLE_PLAY    杩欐槸GppglePlay閾炬帴,SDK浼氳皟鐢℅ooglePlay
-                // type = SDK.CLICKED_TYPE_BROWSER        杩欐槸web閾炬帴,SDK浼氱洿鎺ユ祻瑙堝櫒鎵撳紑link
-                // type = SDK.CLICKED_TYPE_DOWNLOAD       杩欐槸鎸囧悜鏂囦欢鐨勪笅杞介摼鎺�,SDK涓嶄細鍋氫换浣曞鐞�,鐢卞紑鍙戣€呰€冭檻鏄惁涓嬭浇
-                if (type == SDK.CLICKED_TYPE_GOOGLE_PLAY) {
-                } else if (type == SDK.CLICKED_TYPE_BROWSER) {
-                } else if (type == SDK.CLICKED_TYPE_DOWNLOAD) {
-                }
-            }
-			//鐐瑰嚮澶辫触璧版鏂规硶
-            @Override
-            public void onAdClickFailed(Campaign campaign, String s) {
-            	
-            }
-        });
-### NGP闆嗘垚
+```
 
- * NGP鏄竴绉嶅伐鍏凤紝鍜孖conAD銆両nterstitialAD銆丄ppwallAD銆丯ativeAD娣峰悎浣跨敤銆�
- 
-(1)	鍒濆鍖朣DK(鏈€濂藉湪搴旂敤寮€鍚椂灏卞垵濮嬪寲)
+### NGP集成
 
-	*	瑙佷笂鏂� 3.鍒濆鍖栧箍鍛�
-	
-*	寮€鍚疦GP
+- NGP是一种工具，和IconAD、InterstitialAD、AppwallAD、NativeAD混合使用。
 
-		*	 NGP.getInstance(this).start();
+(1) 初始化SDK(最好在应用开启时就初始化)
 
-(2)	灞曠ず闇€瑕佸睍绀虹殑骞垮憡绫诲瀷锛堜娇鐢ㄦ楠ゆ寜涓婃枃鐨勫箍鍛婁娇鐢ㄦ潵锛�
- 
+```
+*   见上文 3.初始化广告
+
+```
+
+- 开启NGP
+
+  ```
+  *    NGP.getInstance(this).start();
+
+  ```
+
+(2) 展示需要展示的广告类型（使用步骤按上文的广告使用来）
